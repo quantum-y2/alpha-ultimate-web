@@ -1,0 +1,607 @@
+/*
+ * style.css - FINAL POLISHED VERSION
+ * Alpha Ultimate Ltd. - Theme: AI-Injected Cyber-Tech (Optimized for Perfection)
+ */
+
+/* ===== Global Styles & Resets ===== */
+:root {
+    --primary-color: #00f0ff;
+    --primary-color-shadow: rgba(0, 240, 255, 0.25);
+    --primary-color-shadow-heavy: rgba(0, 240, 255, 0.7);
+    --dark-bg: #12151a;
+    --dark-bg-secondary: #1a1e25;
+    --dark-bg-transparent: rgba(26, 30, 37, 0.85); /* Slightly darker transparency */
+    --border-color: #2a2e37;
+    --text-primary: #e0e0e0;
+    --text-secondary: #8a93a0;
+    --unique-corner-size: 10px; /* Reduced for less aggressive clipping */
+    --transition-speed: 0.3s;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--dark-bg);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    min-width: 320px;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: #ffffff;
+    font-weight: 600;
+}
+
+p {
+    color: var(--text-secondary);
+    line-height: 1.7;
+    font-size: 16px;
+    margin-bottom: 15px;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: color var(--transition-speed) ease;
+}
+
+.page-wrapper {
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 0 40px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    z-index: 10;
+}
+
+main {
+    flex-grow: 1;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 60px 20px;
+}
+
+/* --- [UNIQUE DESIGN: Structural Slicing via clip-path] --- */
+.main-header,
+.hero-section,
+.service-box,
+.advantage-box,
+.page-header,
+.content-section,
+.project-card,
+.admin-login-card {
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--unique-corner-size)), calc(100% - var(--unique-corner-size)) 100%, 0 100%);
+    transition: all var(--transition-speed) ease; /* Add transition for hover effect consistency */
+}
+
+/* ===== Header & Navigation (Final Alignment Fixes) ===== */
+.main-header {
+    margin-top: 20px;
+    padding: 10px 20px;
+    background-color: var(--dark-bg-transparent);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    position: sticky;
+    top: 20px;
+    z-index: 1000;
+    box-shadow: 0 0 10px rgba(0,0,0,0.5);
+}
+
+.main-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 15px;
+}
+
+.logo { display: flex; align-items: center; flex-shrink: 0; }
+.logo img { width: 35px; height: 35px; margin-right: 8px; } 
+.logo h1 { font-size: 18px; font-weight: 600; color: var(--primary-color); }
+.logo h1 span { color: var(--text-primary); font-weight: 500; }
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+.nav-links a {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    padding: 10px 0;
+    position: relative;
+    transition: color 0.2s; /* Faster color change */
+}
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: var(--primary-color);
+    transform: scaleX(0);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    transform-origin: center; /* Center origin for better visual effect */
+    box-shadow: 0 0 5px transparent;
+}
+
+.nav-links a:hover {
+    color: var(--primary-color); /* Hover color fix */
+}
+.nav-links a:hover::after {
+    transform: scaleX(1);
+    box-shadow: 0 0 10px var(--primary-color-shadow);
+}
+
+/* Active Nav Link Styling */
+.nav-links a.active,
+body#home .nav-links a[href="index.html"],
+body#about .nav-links a[href="about.html"],
+body#services .nav-links a[href="services.html"],
+body#projects .nav-links a[href="projects.html"],
+body#technology .nav-links a[href="technology.html"],
+body#contact .nav-links a[href="contact.html"] {
+    color: var(--primary-color);
+    font-weight: 600;
+    text-shadow: 0 0 10px var(--primary-color-shadow);
+}
+.nav-links a.active::after,
+body#home .nav-links a[href="index.html"]::after,
+body#about .nav-links a[href="about.html"]::after,
+body#services .nav-links a[href="services.html"]::after,
+body#projects .nav-links a[href="projects.html"]::after,
+body#technology .nav-links a[href="technology.html"]::after,
+body#contact .nav-links a[href="contact.html"]::after {
+    transform: scaleX(1);
+    box-shadow: 0 0 15px var(--primary-color-shadow);
+}
+
+.lang-switcher {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.lang-switcher span { color: var(--border-color); }
+.lang-switcher a { color: var(--text-secondary); }
+.lang-switcher a.active { color: var(--text-primary); }
+
+/* ===== Footer ===== */
+.main-footer {
+    margin-top: auto;
+    margin-bottom: 20px;
+    padding: 20px 30px;
+    background-color: var(--dark-bg-transparent);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+    color: var(--text-secondary);
+    flex-shrink: 0;
+}
+
+.footer-weather,
+.footer-powered-by,
+.footer-copyright {
+    display: flex;
+    align-items: center;
+}
+
+.footer-powered-by span {
+    color: var(--primary-color);
+    font-weight: 500;
+    margin-left: 5px;
+    text-shadow: 0 0 5px var(--primary-color-shadow);
+}
+
+.footer-copyright img { opacity: 0.7; margin-left: 8px; }
+.footer-weather img { margin-right: 8px; }
+
+/* ===== Button Styles (Holographic CTA) ===== */
+.cta-button {
+    display: inline-block;
+    padding: 14px 32px;
+    background-color: transparent;
+    color: var(--primary-color);
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 30px;
+    text-transform: uppercase;
+    border: 2px solid var(--primary-color);
+    box-shadow: 0 0 15px var(--primary-color-shadow);
+    transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.cta-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(120deg, transparent, var(--primary-color-shadow), transparent);
+    transition: left 0.5s ease;
+}
+
+.cta-button:hover {
+    transform: scale(1.05);
+    background-color: var(--primary-color);
+    color: var(--dark-bg);
+    border-color: var(--primary-color);
+    box-shadow: 0 0 30px var(--primary-color-shadow-heavy);
+}
+
+.cta-button:hover::before {
+    left: 100%;
+}
+
+/* ============================ */
+/* ===== HOMEPAGE STYLES ===== */
+/* ============================ */
+
+/* ===== Hero Video Section ===== */
+.hero-section {
+    position: relative;
+    height: 650px;
+    margin-top: 20px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    padding: 0 20px;
+}
+
+.hero-content h1 {
+    font-size: 56px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 20px;
+    color: #ffffff;
+    text-shadow: 0 0 15px var(--primary-color-shadow-heavy);
+    letter-spacing: 1px;
+}
+
+/* ===== Homepage Services Section ===== */
+.services-section {
+    padding: 60px 0;
+}
+
+.services-section h2 {
+    font-size: 28px;
+    margin-bottom: 40px;
+    color: var(--primary-color);
+    text-align: center;
+}
+
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.service-box {
+    background-color: var(--dark-bg-transparent);
+    border: 2px solid var(--border-color);
+    border-radius: 12px;
+    padding: 30px;
+    text-align: center;
+    position: relative;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(5px);
+}
+
+.service-box img {
+    width: 64px;
+    height: 64px;
+    margin-bottom: 20px;
+    filter: grayscale(1) drop-shadow(0 0 2px var(--border-color));
+    opacity: 0.7;
+    transition: all 0.3s ease;
+}
+
+.service-box h3 {
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    transition: color 0.3s ease;
+}
+
+.service-box:hover,
+.service-box.active {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 25px var(--primary-color-shadow);
+    transform: translateY(-8px);
+    background-color: rgba(26, 30, 37, 0.9);
+}
+
+.service-box:hover img,
+.service-box.active img {
+    filter: none;
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+.service-box:hover h3,
+.service-box.active h3 {
+    color: var(--primary-color);
+}
+
+/* ===== Homepage Advantages Section (DATA FLOW EFFECT) ===== */
+.advantages-section {
+    padding: 30px 0 60px;
+}
+
+.advantages-section h2 {
+    font-size: 28px;
+    margin-bottom: 50px;
+    color: var(--primary-color);
+    text-align: center;
+}
+
+.advantage-grid {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr auto 1fr;
+    align-items: center;
+    gap: 30px;
+}
+
+.advantage-box {
+    background-color: var(--dark-bg-transparent);
+    border: 2px solid var(--border-color);
+    border-radius: 12px;
+    padding: 30px;
+    text-align: center;
+    backdrop-filter: blur(5px);
+    transition: all 0.3s ease;
+}
+
+.connector {
+    position: relative;
+    width: 100%;
+    height: 2px;
+    background-color: var(--border-color);
+    overflow: hidden;
+}
+
+.connector::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -200%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, var(--primary-color), transparent);
+    animation: data-flow 4s linear infinite;
+    opacity: 0.5;
+}
+
+@keyframes data-flow {
+    0% { left: -200%; }
+    100% { left: 200%; }
+}
+
+/* =============================== */
+/* ===== SUB-PAGE STYLES ===== */
+/* =============================== */
+
+.page-header {
+    padding: 60px 0;
+    margin-top: 20px;
+    text-align: center;
+    background-color: var(--dark-bg-secondary);
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 0 20px rgba(0,0,0,0.3);
+}
+
+.page-header h1 {
+    font-size: 42px;
+    color: var(--primary-color);
+    text-shadow: 0 0 10px var(--primary-color-shadow);
+}
+
+.content-section {
+    background-color: var(--dark-bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 40px;
+    margin-bottom: 30px;
+    overflow: hidden; 
+    box-shadow: 0 0 10px rgba(0,0,0,0.3);
+}
+
+.content-section h2 {
+    font-size: 28px;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.content-section ul li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: var(--primary-color);
+    font-weight: bold;
+    text-shadow: 0 0 5px var(--primary-color-shadow);
+}
+
+.two-column-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+}
+
+/* ===== Project Page Styles ===== */
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.project-card {
+    background-color: var(--dark-bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+/* ===== Contact Page Styles ===== */
+.contact-container {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 40px;
+}
+
+/* ===== Admin Login Page Styles (FINAL ALIGNMENT FIX) ===== */
+.admin-login-card {
+    max-width: 400px;
+    /* Added flexbox centering to ensure it looks good even on larger screens */
+    margin: auto; 
+    align-self: center; 
+    
+    background-color: var(--dark-bg-transparent);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 40px;
+    box-shadow: 0 0 30px var(--primary-color-shadow-heavy);
+}
+
+
+/* =============================== */
+/* ===== RESPONSIVE STYLES (FINAL FIXES) ===== */
+/* =============================== */
+
+@media (max-width: 1024px) {
+    .page-wrapper {
+        padding: 0 15px;
+    }
+
+    .nav-links {
+        display: none;
+    }
+
+    .service-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .advantage-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .connector {
+        display: none;
+    }
+
+    .two-column-layout,
+    .contact-container {
+        grid-template-columns: 1fr;
+    }
+
+    .project-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* Remove clipping for better rendering (already present, but critical) */
+    .main-header,
+    .hero-section,
+    .service-box,
+    .advantage-box,
+    .page-header,
+    .content-section,
+    .project-card,
+    .admin-login-card {
+        clip-path: none;
+        border-radius: 12px;
+    }
+}
+
+@media (max-width: 767px) {
+    .page-wrapper {
+        padding: 0 10px;
+    }
+    
+    .main-header {
+        top: 10px; 
+        margin-top: 10px;
+    }
+    
+    .main-nav {
+        flex-wrap: wrap; 
+        justify-content: center;
+    }
+
+    /* MOBILE HEADER FIX: Ensures the logo line doesn't overwhelm the navigation buttons */
+    .main-nav .logo {
+        width: 100%;
+        justify-content: center;
+        margin-bottom: 8px; /* Added spacing */
+    }
+
+    .main-nav .lang-switcher {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .logo h1 {
+        font-size: 16px; /* Smaller font for small phones */
+    }
+    .logo h1 span {
+        display: none;
+    }
+
+    .hero-content h1 {
+        font-size: 32px;
+    }
+
+    .service-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .project-grid {
+        grid-template-columns: 1fr;
+    }
+}

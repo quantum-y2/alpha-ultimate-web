@@ -1,0 +1,110 @@
+/*
+ * admin_styles.css
+ * Dedicated styles for the Alpha Ultimate Admin Dashboard (MOBILE FIXES).
+ */
+
+:root {
+    --color-primary: #00f0ff;
+    --color-secondary: #ffc107;
+    --color-success: #28a745;
+    --color-info: #17a2b8;
+    --color-danger: #dc3545;
+}
+
+/* Ensure the admin page is full width and height */
+body#admin-panel {
+    background-color: var(--dark-bg);
+    padding: 0;
+    margin: 0;
+    font-size: 16px;
+    min-width: 320px;
+}
+
+.dashboard-wrapper {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* --- Header & Navigation (Admin Fix) --- */
+.admin-header {
+    background-color: var(--dark-bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 15px 20px; /* Reduced padding */
+    display: flex;
+    flex-wrap: wrap; /* Allow wrapping on small screens */
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.admin-header .logo {
+    width: 100%; /* Take full width on small screen */
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.admin-header .logo h1 {
+    font-size: 1.5rem; /* Slightly smaller font */
+    color: var(--color-primary);
+}
+
+.admin-nav {
+    display: flex;
+    gap: 10px; /* Tighter spacing */
+    align-items: center;
+    overflow-x: auto; /* Enable horizontal scroll for nav */
+    padding-bottom: 5px;
+    width: 100%; /* Use full width */
+    justify-content: flex-start;
+}
+
+.admin-nav .nav-item {
+    text-decoration: none;
+    color: var(--text-secondary);
+    padding: 8px 12px; /* Tighter padding */
+    border-radius: 6px;
+    transition: all 0.3s;
+    border: 1px solid transparent;
+    flex-shrink: 0; /* Prevent links from shrinking */
+}
+
+/* --- Main Content --- */
+.admin-content {
+    flex-grow: 1;
+}
+
+/* --- KPI Grid (MOBILE FIX) --- */
+.kpi-grid {
+    /* Stacks columns below 1024px, but the max-width media query handles it best */
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); /* Min 200px wide */
+    gap: 15px; /* Reduced gap */
+    margin-bottom: 25px;
+}
+
+.kpi-card {
+    background-color: var(--dark-bg-card);
+    border-radius: 8px;
+    padding: 15px; /* Reduced padding */
+    border-left: 5px solid;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+}
+
+.kpi-value {
+    font-size: 1.8rem; /* Smaller font for mobile */
+    font-weight: 700;
+}
+
+
+/* --- Mobile Overrides for KPI Grid --- */
+@media (max-width: 600px) {
+    .kpi-grid {
+        /* Force 1 column stack on very small screens */
+        grid-template-columns: 1fr; 
+    }
+}

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Alpha Ultimate Ltd.</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body id="contact">
+    <div id="canvas-container"></div>
+    <div class="page-wrapper">
+        <header class="main-header">
+            <nav class="main-nav">
+                <div class="logo">
+                    <img src="images/alpha-logo.png" alt="Alpha Ultimate Logo">
+                    <h1>Alpha <span>Ultimate Ltd.</span></h1>
+                </div>
+                <div class="header-nav-buttons">
+                    <a href="index.html" class="header-nav-button" title="Home">
+                        <img src="images/icon-nav-home.png" alt="Home">
+                        <span>Home</span>
+                    </a>
+                    <a href="about.html" class="header-nav-button" title="About Us">
+                        <img src="images/icon-nav-about.png" alt="About Us">
+                        <span>About</span>
+                    </a>
+                    <a href="founder.html" class="header-nav-button" title="Founder's Profile">
+                        <img src="images/icon-nav-founder.png" alt="Founder">
+                        <span>Founder</span>
+                    </a>
+                    <a href="services.html" class="header-nav-button" title="Services">
+                        <img src="images/icon-nav-services.png" alt="Services">
+                        <span>Services</span>
+                    </a>
+                    <a href="experience.html" class="header-nav-button" title="Experience">
+                        <img src="images/icon-nav-experience.png" alt="Experience">
+                        <span>Experience</span>
+                    </a>
+                    <a href="technology.html" class="header-nav-button" title="Technology">
+                        <img src="images/icon-nav-technology.png" alt="Technology">
+                        <span>Tech</span>
+                    </a>
+                    <a href="careers.html" class="header-nav-button" title="Careers">
+                        <img src="images/icon-nav-careers.png" alt="Careers">
+                        <span>Careers</span>
+                    </a>
+                    <a href="contact.html" class="header-nav-button" title="Contact Us">
+                        <img src="images/icon-nav-contact.png" alt="Contact">
+                        <span>Contact</span>
+                    </a>
+                </div>
+            </nav>
+        </header>
+
+        <main class="container">
+            <section class="page-header">
+                <h1>Partner With Us</h1>
+                <p>Let's build the future of Saudi Arabia together. Reach out to discuss your project needs.</p>
+            </section>
+
+            <section class="content-section two-column-layout">
+                <div>
+                    <h2>Send Us a Message</h2>
+                    <form class="contact-form" id="contact-form">
+                        <div class="form-group">
+                            <label for="form-name">Your Name</label>
+                            <input type="text" id="form-name" name="name" required placeholder="Your Name">
+                        </div>
+                        <div class="form-group">
+                            <label for="form-email">Your Email</label>
+                            <input type="email" id="form-email" name="email" required placeholder="Your Email">
+                        </div>
+                        <div class="form-group" style="grid-column: 1 / -1;">
+                            <label for="subject">Subject</label>
+                            <input type="text" id="subject" name="subject" required placeholder="Subject (e.g., Manpower Request)">
+                        </div>
+                        <div class="form-group" style="grid-column: 1 / -1;">
+                            <label for="form-message">Message</label>
+                            <textarea id="form-message" name="message" required placeholder="Please provide details about your project..."></textarea>
+                        </div>
+                        <button type="submit" class="cta-button" style="grid-column: 1 / -1;">Send Message</button>
+                    </form>
+                </div>
+
+                <div>
+                    <h2>Direct Contact</h2>
+                    <div class="contact-details">
+                        <h3>General Inquiries</h3>
+                        <p><strong>Email:</strong> info@alpha-ultimate.com</p>
+                        <p><strong>Phone:</strong> +966 57 869 5494</p>
+                        <p><strong>Website:</strong> www.alpha-ultimate.com</p>
+                        <p><strong>Location:</strong> Riyadh, Kingdom of Saudi Arabia</p>
+                    </div>
+                </div>
+            </section>
+             </main>
+
+        <footer class="main-footer">
+            <div class="footer-powered-by">
+                Powered by <span>EAY Neural Technology</span>
+            </div>
+            <div class="footer-copyright">
+                © 2025 Alpha Ultimate Ltd
+                <img src="images/alpha-logo.png" alt="Small Logo">
+            </div>
+        </footer>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="scripts.js"></script>
+</body>
+</html>
